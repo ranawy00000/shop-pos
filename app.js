@@ -141,31 +141,10 @@
     var btn = document.getElementById('dlBtn');
     var sub = document.getElementById('dlSub');
     if (!btn || !sub) return;
-    var candidates = [
-      'downloads/Shop-POS.zip',
-      'downloads/Shop-POS-Setup.zip',
-      'downloads/Shop-POS-full.zip',
-      'downloads/Shop-POS.zip'
-    ];
-    var i = 0;
-    function next() {
-      if (i >= candidates.length) {
-        sub.innerHTML = 'النسخة الكاملة لسه مش مرفوعة على الموقع. اطلبها على واتساب وهتوصلك جاهزة مع خطوات التركيب.';
-        btn.hidden = true;
-        return;
-      }
-      var path = candidates[i++];
-      fetch(path, { method: 'HEAD', cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return path; })
-        .then(function (p) {
-          btn.href = p;
-          btn.hidden = false;
-          btn.removeAttribute('aria-disabled');
-          sub.innerHTML = 'نسخة <b>2.8</b> لويندوز — ملف مضغوط حوالي ٩ ميجا، بايثون جواه. فكّه في فولدر ثابت وشغّل <b>START-WINDOWS.bat</b>، من غير تثبيت ومن غير إنترنت.';
-        })
-        .catch(next);
-    }
-    next();
+    btn.href = 'https://github.com/ranawy00000/shop-pos/releases/download/v2.9.1/Shop-POS-2.9.1.zip';
+    btn.hidden = false;
+    btn.removeAttribute('aria-disabled');
+    sub.innerHTML = 'نسخة <b>2.9.1</b> لويندوز — ملف مضغوط حوالي ٩ ميجا، بايثون جواه. فكّه في فولدر ثابت وشغّل <b>RUN.vbs</b>، من غير تثبيت ومن غير إنترنت. وبعد كده البرنامج بيتحدّث لوحده.';
   }
 
   function checkMac() {
