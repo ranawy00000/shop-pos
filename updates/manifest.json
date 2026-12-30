@@ -1,9 +1,9 @@
 {
- "version": "2.9.5",
- "url": "Shop-POS-2.9.5-update.zip",
- "zip_url": "Shop-POS-2.9.5-update.zip",
- "size": 257603,
- "sha256": "d12c6ad3a2bb49030bb4423d761c9702c5c9939e64d4fb84e9ca6db9cdd27c80",
+ "version": "2.9.6",
+ "url": "Shop-POS-2.9.6-update.zip",
+ "zip_url": "Shop-POS-2.9.6-update.zip",
+ "size": 258130,
+ "sha256": "85e15d1a53084c592395d172cda2ec38b393283e26fe955dde1add52d5b6fca7",
  "published": "2026-12-30",
- "notes": "سكانر باركود بكاميرا الموبايل في المشتريات والأصناف (قارئ محلي مدمج بيدعم EAN-13/UPC/Code128)، صلاحية «موظف مخزن»، وتنبيه HTTPS للكاميرا مع خطوات الشهادة على أندرويد."
+ "notes": "لينك الموبايل والـQR بقوا https لما HTTPS يشتغل، وتحويل تلقائي من http لـhttps على نفس المنفذ، وتنبيه واضح لو HTTPS متسجل والبرنامج محتاج يتقفل ويتفتح."
 }
