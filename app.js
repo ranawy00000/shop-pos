@@ -141,10 +141,9 @@
     var btn = document.getElementById('dlBtn');
     var sub = document.getElementById('dlSub');
     if (!btn || !sub) return;
-    btn.href = 'https://github.com/ranawy00000/shop-pos/releases/download/v2.9.1/Shop-POS-2.9.1.zip';
-    btn.hidden = false;
-    btn.removeAttribute('aria-disabled');
-    sub.innerHTML = 'نسخة <b>2.9.1</b> لويندوز — ملف مضغوط حوالي ٩ ميجا، بايثون جواه. فكّه في فولدر ثابت وشغّل <b>RUN.vbs</b>، من غير تثبيت ومن غير إنترنت. وبعد كده البرنامج بيتحدّث لوحده.';
+    btn.hidden = true;
+    btn.setAttribute('aria-disabled', 'true');
+    sub.innerHTML = 'نسخة <b>2.9.2</b> لويندوز جاهزة — اطلبها على واتساب وهتوصلك مع خطوات التركيب. بعد أول تشغيل البرنامج بيتحدّث لوحده.';
   }
 
   function checkMac() {
