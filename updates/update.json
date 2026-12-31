@@ -1,10 +1,10 @@
 {
- "version": "3.0.1",
- "url": "Shop-POS-3.0.1-update.zip",
- "zip_url": "Shop-POS-3.0.1-update.zip",
- "size": 1184026,
- "sha256": "39dee6a5312a7132f2985e665685eb031ea9b44d083ac33a63056a31a82456eb",
+ "version": "3.0.2",
+ "url": "Shop-POS-3.0.2-update.zip",
+ "zip_url": "Shop-POS-3.0.2-update.zip",
+ "size": 1184034,
+ "sha256": "633905cf24a715927af66362bb5e043eef87caefb163e997580908d5b2c1f470",
  "published": "2027-01-01",
- "notes": "3.0.1: لوجو istore في الهيدر، أزرار واتساب واتصال (من غير أرقام ظاهرة)، ترقيم فواتير لكل فرع، رسائل أخطاء موحّدة، ثبات شهادة HTTPS، رقم التواصل إعداد، استيراد الترخيص من data",
- "sig": "cMSBKyKs42kzAI86hDNA+7z7uPEcUktsJ9J9QQiRxacBs5FDGkfJhvDI54ez3NXZoIl10Zg5sUJFErP7hbvoDw=="
+ "notes": "3.0.2: لوجو الهيدر 56px بنفس إطار شاشة حول البرنامج",
+ "sig": "+CSTakkWuGugOvyzP4g2siDBXebah5HHl4JZmWA15Tr9U4H8+vzKAbIAQQnMxG67fvw9mOtcmdgCFr7wie+KCQ=="
 }
