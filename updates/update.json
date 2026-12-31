@@ -1,10 +1,10 @@
 {
- "version": "3.0.3",
- "url": "Shop-POS-3.0.3-update-20270101.zip",
- "zip_url": "Shop-POS-3.0.3-update-20270101.zip",
- "size": 1244674,
- "sha256": "a2637c4e8d2627080f443c5e8f22ba4a7cf2b4d4d6577e3ef517b840b4cf130b",
+ "version": "3.0.4",
+ "url": "Shop-POS-3.0.4-update-20270101.zip",
+ "zip_url": "Shop-POS-3.0.4-update-20270101.zip",
+ "size": 1532407,
+ "sha256": "15c900c219566282a417a14c18db509069f5d4c728a93dd0783ddc8a35283e0a",
  "published": "2027-01-01",
- "notes": "3.0.3: إصلاح حزمة التحديث الناقصة (errmsg.py/cert.pyc/licensing.pyc) + بوابة تشغيل إلزامية + دفتر أستاذ/إقفال/استيراد ذرّي",
- "sig": "LM4NyoKXOlCKXz4521mMul/9ok9XhhJ+KGZtCKXMi93a3MMYPSHakUGDNzdZeNG5KEd7WVSBCr85BsOPjOC9Bg=="
+ "notes": "3.0.4: تصميم جديد + خزائن متعددة ودفتر أستاذ وإقفال + استيراد بمعاينة + إصلاح الاستعادة والموبايل",
+ "sig": "Bs4bBSD53PfKpv59jyXB3YB6JmetCGmO2pBvrduQNbaDiBaKNPRv12EiBFiPlJDTNKU4oQFslf1B0dC4GR6xBg=="
 }
