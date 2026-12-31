@@ -1,9 +1,10 @@
 {
- "version": "2.9.11",
- "url": "Shop-POS-2.9.11-update-20261231.zip",
- "zip_url": "Shop-POS-2.9.11-update-20261231.zip",
- "size": 634361,
- "sha256": "bc9bf744784c792f6b66b695b682dd2b89c7ca459310ee161b05dc8e41b2977c",
+ "version": "3.0.0",
+ "url": "Shop-POS-3.0.0-update.zip",
+ "zip_url": "Shop-POS-3.0.0-update.zip",
+ "size": 1184038,
+ "sha256": "29149d155c4bab86706c86782af42441c574a96d85421c53c3a41f6ab51102a4",
  "published": "2026-12-31",
- "notes": "زرار «تصدير البضاعة» في شاشة المنتجات: ملف JSON للمتجر (اسم، باركود، قسم، سعر، كمية، حالة، in_stock) وملف CSV لإكسل — عشان مخزون الموقع يبقى واحد مع المحل."
+ "notes": "تحديث 3.0.0: ترقيم فواتير لكل فرع، رسائل أخطاء موحّدة، ثبات شهادة HTTPS، رقم التواصل إعداد، استيراد الترخيص من data",
+ "sig": "qVs8VjyiIqBfOQ9OTwVHt76J/67NcGic3RFGJdkXa9bRXY/SkzYGdr5AX3DkUfLdVPqBnOU7MiFt0x42E7tqCQ=="
 }
