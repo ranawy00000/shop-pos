@@ -1,10 +1,10 @@
 {
- "version": "3.0.2",
- "url": "Shop-POS-3.0.2-update.zip",
- "zip_url": "Shop-POS-3.0.2-update.zip",
- "size": 1184034,
- "sha256": "633905cf24a715927af66362bb5e043eef87caefb163e997580908d5b2c1f470",
+ "version": "3.0.3",
+ "url": "Shop-POS-3.0.3-update-20270101.zip",
+ "zip_url": "Shop-POS-3.0.3-update-20270101.zip",
+ "size": 1244674,
+ "sha256": "a2637c4e8d2627080f443c5e8f22ba4a7cf2b4d4d6577e3ef517b840b4cf130b",
  "published": "2027-01-01",
- "notes": "3.0.2: لوجو الهيدر 56px بنفس إطار شاشة حول البرنامج",
- "sig": "+CSTakkWuGugOvyzP4g2siDBXebah5HHl4JZmWA15Tr9U4H8+vzKAbIAQQnMxG67fvw9mOtcmdgCFr7wie+KCQ=="
+ "notes": "3.0.3: إصلاح حزمة التحديث الناقصة (errmsg.py/cert.pyc/licensing.pyc) + بوابة تشغيل إلزامية + دفتر أستاذ/إقفال/استيراد ذرّي",
+ "sig": "LM4NyoKXOlCKXz4521mMul/9ok9XhhJ+KGZtCKXMi93a3MMYPSHakUGDNzdZeNG5KEd7WVSBCr85BsOPjOC9Bg=="
 }
