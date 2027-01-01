@@ -1,10 +1,10 @@
 {
- "version": "3.0.6",
- "url": "Shop-POS-3.0.6-update-20270101.zip",
- "zip_url": "Shop-POS-3.0.6-update-20270101.zip",
- "size": 1532673,
- "sha256": "19bba74afaa019e9d2092181751281ac0b553548ba3b0c729a017893e7706f8d",
+ "version": "3.0.7",
+ "url": "Shop-POS-3.0.7-update-20270101.zip",
+ "zip_url": "Shop-POS-3.0.7-update-20270101.zip",
+ "size": 1541376,
+ "sha256": "4198633c23d7280902ee595bcd18b20d782584072150aa2b22c4d8fdaea2a620",
  "published": "2027-01-01",
- "notes": "3.0.6: إصلاح شاشة الكاشير على الموبايل (عمود واحد بدل عمودين) + بوابة تمنع رجوعه",
- "sig": "NCu+ngzwY61mT5fUQDDgNTwpyGfzqvlivHW4i8ojp5CZhueqRoZrT/K9dBpZCk7bSFLGL/KRvHGB+fXowyxLAQ=="
+ "notes": "3.0.7: درج النقدية (ESC/POS) + إصلاح زر الحضور العائم فوق المحتوى + بصمة النسخة الاحتياطية (مقارنة قبل/بعد)",
+ "sig": "XswKRgVXqaUpgqZW9u3Cym/wnF+Byjj6uOYwSS+k/YA17gtGQmUuOpNF16GXbUFTrAsqxNcqAWPRxJVuAD8bDw=="
 }
