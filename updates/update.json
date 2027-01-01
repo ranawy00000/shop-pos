@@ -1,10 +1,10 @@
 {
- "version": "3.0.4",
- "url": "Shop-POS-3.0.4-update-20270101.zip",
- "zip_url": "Shop-POS-3.0.4-update-20270101.zip",
- "size": 1532407,
- "sha256": "15c900c219566282a417a14c18db509069f5d4c728a93dd0783ddc8a35283e0a",
+ "version": "3.0.5",
+ "url": "Shop-POS-3.0.5-update-20270101b.zip",
+ "zip_url": "Shop-POS-3.0.5-update-20270101b.zip",
+ "size": 1532459,
+ "sha256": "d3e40b3f7b0a63a7db0c49c9549c030a48f4b8c6074c4c4a8878ec827ce32a0a",
  "published": "2027-01-01",
- "notes": "3.0.4: تصميم جديد + خزائن متعددة ودفتر أستاذ وإقفال + استيراد بمعاينة + إصلاح الاستعادة والموبايل",
- "sig": "Bs4bBSD53PfKpv59jyXB3YB6JmetCGmO2pBvrduQNbaDiBaKNPRv12EiBFiPlJDTNKU4oQFslf1B0dC4GR6xBg=="
+ "notes": "3.0.5: إصلاح كارت الحضور لما الإعداد مقفول + بوابة تمنع رجوع العيب",
+ "sig": "H+UCakk6XnN90ncJNhUJj4e3jawvwh0nuEy2dChYf8F6gl3ZupuKivrb5fBwsyTU/2J9ElFwBGsRjRlLmr2xAA=="
 }
