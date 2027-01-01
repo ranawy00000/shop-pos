@@ -202,6 +202,21 @@ footer .links{display:flex;gap:18px}
 .soon .feat h3::before{content:"◷";color:#9AA0AE;margin-inline-end:8px}
 .soon .feat p{color:#6B7280}
 
+.price-band{display:grid;gap:18px;grid-template-columns:1.35fr 1fr;margin:8px 0 30px}
+@media(max-width:760px){.price-band{grid-template-columns:1fr}}
+.price-main{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px}
+.price-main .lbl{margin:0 0 6px;font-size:14px;color:var(--gold-light);font-weight:700}
+.price-main .amt{margin:0;font-size:44px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
+.price-main .amt small{display:block;font-size:15px;font-weight:600;color:#C9D2E6;letter-spacing:0;margin-top:8px}
+.price-main p.lead{margin:12px 0 0;font-size:15.5px;color:#DCE3F1}
+.price-main ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.price-main li{font-size:15px;color:#E7ECF6;padding-inline-start:22px;position:relative}
+.price-main li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--gold);font-weight:900}
+.price-side{background:var(--gold-soft);border:1px solid var(--gold-light);border-radius:18px;padding:24px 26px}
+.price-side h3{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--navy)}
+.price-side .amt{margin:0;font-size:30px;font-weight:900;color:var(--navy);line-height:1.15}
+.price-side .amt small{display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-top:6px}
+.price-side p{margin:10px 0 0;font-size:15px;color:#4A4132}
 .sub-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}
 .sub-card{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .sub-card h3{margin:0 0 6px;font-size:16.5px;font-weight:800;color:var(--navy)}
@@ -282,7 +297,7 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
       <a href="#devices">الأجهزة</a>
       <a href="#security">الأمان</a>
       <a href="#faq">الأسئلة</a>
-      <a href="#subscribe">الاشتراك</a>
+      <a href="#subscribe">السعر</a>
     </nav>
     <span class="ver" data-ver data-ver-prefix="الإصدار "></span>
   </div>
@@ -341,7 +356,7 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
       <li class="pain"><h3>فاتورة تضيع</h3><p>انقطاع الكهرباء أو إغلاق البرنامج في منتصف البيع يترك فاتورة ناقصة أو بضاعة تحركت بلا حساب.</p></li>
       <li class="pain"><h3>حساب غير مضبوط</h3><p>درج النقود في نهاية اليوم لا يساوي المتوقع، ولا تعرف من أين جاء الفرق ولا من قام بالحركة.</p></li>
       <li class="pain"><h3>انقطاع الإنترنت يوقف البيع</h3><p>برنامج على سيرفر شركة يحتاج إنترنت، وأول ما ينقطع تتوقف أمام العميل.</p></li>
-      <li class="pain"><h3>بياناتك عند جهة أخرى</h3><p>مبيعاتك ومخزونك وأسعارك على سيرفر شركة، والوصول إليها مرتبط بالاشتراك.</p></li>
+      <li class="pain"><h3>بياناتك عند جهة أخرى</h3><p>مبيعاتك ومخزونك وأسعارك على سيرفر شركة، والوصول إليها مرتبط باشتراكهم الشهري.</p></li>
     
     </ul>
 
@@ -657,9 +672,27 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
 
 <section class="trial" id="subscribe">
   <div class="wrap">
-    <p class="eyebrow">الاشتراك والتواصل</p>
-    <h2>جرّبه على أصنافك، ثم فعّله بكود جهازك</h2>
-    <p class="sub">يعمل البرنامج كتجربة <strong>20 فاتورة أو 14 يومًا</strong>، أيهما أقرب. بعدها يتوقف البيع حتى التفعيل، لكن البيانات والتقارير والنسخ الاحتياطية تبقى تعمل.</p>
+    <p class="eyebrow">السعر والترخيص والتواصل</p>
+    <h2>سعر واحد، وترخيص دائم على جهازك</h2>
+    <p class="sub">ليس اشتراكًا شهريًا. تدفع مرة واحدة، ويبقى البرنامج لك على الجهاز.</p>
+    <div class="price-band">
+      <div class="price-main">
+        <p class="lbl">ترخيص دائم لجهاز واحد</p>
+        <p class="amt">٣٥٠٠<small>جنيهًا مصريًا — مرة واحدة، وليس شهريًا ولا سنويًا</small></p>
+        <p class="lead">تدفع مرة واحدة، وتستخدم البرنامج على جهازك بلا حد زمني. لا يتوقف البيع ولا التقارير بعد سنة أو سنتين.</p>
+        <ul>
+          <li>ترخيص جهاز واحد، مربوط بكود الجهاز واسم المتجر</li>
+          <li>تفعيل الترخيص</li>
+          <li>التركيب والتدريب الأولي على البرنامج</li>
+        </ul>
+      </div>
+      <div class="price-side">
+        <h3>التحديثات والدعم — اختياري</h3>
+        <p class="amt">١٥٠٠<small>جنيهًا في السنة — لمن يريد التحديثات والدعم</small></p>
+        <p>سنة كاملة تشمل التحديثات والدعم. وإن لم تجدّدها، فالبرنامج يظل يعمل بالنسخة التي معك كما هي، ولا يتوقف شيء.</p>
+      </div>
+    </div>
+    <p class="sub">ويعمل البرنامج كتجربة <strong>20 فاتورة أو 14 يومًا</strong>، أيهما أقرب، قبل الشراء. بعدها يتوقف البيع حتى التفعيل، لكن البيانات والتقارير والنسخ الاحتياطية تبقى تعمل.</p>
     <ol class="steps-flow">
 
       <li><b>استلم البرنامج</b> من المطوِّر على واتساب، وفكّ ضغطه في مجلد ثابت على الكمبيوتر.</li>
@@ -674,7 +707,7 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
       <div class="sub-card"><h3>الترخيص</h3><p>الترخيص مرتبط بكود الجهاز واسم المتجر، ويُفعَّل بدون إنترنت. وإذا نُقل مجلد البرنامج إلى جهاز آخر، يفتح للقراءة فقط حتى يُفعَّل بكود الجهاز الجديد.</p></div>
       <div class="sub-card"><h3>بعد الشراء</h3><p>يتوقف حد التجربة (20 فاتورة أو 14 يومًا) ويستمر البيع، وتبقى البيانات والتقارير والنسخ الاحتياطية كما هي بلا تغيير.</p></div>
       <div class="sub-card"><h3>الدعم</h3><p>الدعم مباشر من المطوِّر على واتساب 01094982600: التثبيت، وتغيير كلمة المرور، وكود التفعيل، وأي مشكلة في التشغيل.</p></div>
-      <div class="sub-card"><h3>التحديثات</h3><p>تصل التحديثات من المطوِّر، والبرنامج يتحقق من توقيعها وحجمها قبل التركيب، وأي تحديث غير موقَّع يُرفض.</p></div>
+      <div class="sub-card"><h3>التحديثات</h3><p>تصل التحديثات من المطوِّر ما دام تجديد السنة ساريًا، والبرنامج يتحقق من توقيعها وحجمها قبل التركيب، وأي تحديث غير موقَّع يُرفض.</p></div>
     
     </div>
     <p class="note" style="margin-top:20px">الترخيص مرتبط بكود الجهاز واسم المتجر. وإذا نقلت المجلد إلى جهاز آخر، يفتح البرنامج للقراءة فقط حتى تفعّله بكود الجهاز الجديد.</p>
