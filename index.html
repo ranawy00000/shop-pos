@@ -320,11 +320,11 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
     <h1><span>كاشير ومخزون متجرك كله،</span><span class="gold">على جهاز واحد بدون إنترنت</span></h1>
     <p class="lede">بيع وفاتورة ومخزون وديون وورديات وتقارير في برنامج واحد على كمبيوتر المتجر، وبياناتك تبقى عندك.<br>ويعمل كتجربة 20 فاتورة أو 14 يومًا، ثم يُفعَّل بكود الجهاز دون إنترنت.</p>
     <div class="cta">
-      <a class="btn gold" href="https://github.com/ranawy00000/shop-pos/releases/download/v3.0.6/Shop-POS-3.0.6.zip">تحميل لويندوز</a>
+      <a class="btn gold" href="https://github.com/ranawy00000/shop-pos/releases/download/v3.0.9/Shop-POS-3.0.9.zip">تحميل لويندوز</a>
       <a class="btn ghost" href="https://wa.me/201094982600?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Shop-POS" target="_blank" rel="noopener">اطلب نسخة تجربة على واتساب</a>
       <a class="btn ghost" href="#video">شاهد البرنامج</a>
     </div>
-    <p class="dl-note"><b>تحميل لويندوز:</b> الإصدار 3.0.6 · حجم الملف 10 ميجابايت · البرنامج كامل لجهاز نظيف، والتجربة 20 فاتورة أو 14 يومًا قبل الشراء.</p>
+    <p class="dl-note"><b>تحميل لويندوز:</b> الإصدار <span data-ver></span> · حجم الملف 10 ميجابايت · البرنامج كامل لجهاز نظيف، والتجربة 20 فاتورة أو 14 يومًا قبل الشراء.</p>
   </div>
 </section>
 
@@ -702,9 +702,9 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
     <div class="dl-band">
       <div>
         <p class="t">حمّل البرنامج على جهاز ويندوز</p>
-        <p class="s">الإصدار 3.0.6 · 10 ميجابايت · البرنامج كامل لجهاز نظيف. تفعيل بعد التجربة بكود الجهاز، بدون إنترنت.</p>
+        <p class="s">الإصدار <span data-ver></span> · 10 ميجابايت · البرنامج كامل لجهاز نظيف. تفعيل بعد التجربة بكود الجهاز، بدون إنترنت.</p>
       </div>
-      <a class="btn gold" href="https://github.com/ranawy00000/shop-pos/releases/download/v3.0.6/Shop-POS-3.0.6.zip">تحميل لويندوز</a>
+      <a class="btn gold" href="https://github.com/ranawy00000/shop-pos/releases/download/v3.0.9/Shop-POS-3.0.9.zip">تحميل لويندوز</a>
     </div>
     <p class="sub">ويعمل البرنامج كتجربة <strong>20 فاتورة أو 14 يومًا</strong>، أيهما أقرب، قبل الشراء. بعدها يتوقف البيع حتى التفعيل، لكن البيانات والتقارير والنسخ الاحتياطية تبقى تعمل.</p>
     <ol class="steps-flow">
@@ -787,7 +787,7 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
 (function(){
   var els=[].slice.call(document.querySelectorAll('[data-ver]'));
   function fill(v){ els.forEach(function(e){ e.textContent=(e.getAttribute('data-ver-prefix')||'')+v; }); }
-  fill('3.0.6');
+  fill('3.0.9');
   fetch('updates/update.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
     .then(function(j){ if(j && j.version) fill(j.version); }).catch(function(){});
   var sec=document.getElementById('video');
