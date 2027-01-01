@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop-POS — كاشير ومخزون عربي يعمل على جهاز المحل</title>
+<meta name="description" content="Shop-POS: كاشير ومخزون وورديات وتقارير، يعمل على جهاز المتجر بدون إنترنت، وبياناتك تبقى عندك. وتجربة 20 فاتورة أو 14 يومًا.">
+<meta name="theme-color" content="#101C3D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shop-POS — كاشير ومخزون عربي على جهاز المحل">
+<meta property="og:description" content="بيع وفاتورة ومخزون وورديات وتقارير في برنامج واحد على جهازك، يعمل بدون إنترنت.">
+<meta property="og:image" content="https://ranawy00000.github.io/shop-pos/assets/og.jpg">
+<meta property="og:url" content="https://ranawy00000.github.io/shop-pos/">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{
+  --navy:#101C3D;--navy-deep:#0A1329;--navy-mid:#152549;
+  --gold:#D4AF37;--gold-light:#E9CE78;--gold-soft:#FBF4DF;
+  --cream:#FAF8F3;--ink:#121A2C;--ink-soft:#4B556B;--line:#E4E1D6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.75}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;width:auto;height:auto;clip:auto;inset-inline-start:12px;top:12px;background:#fff;color:var(--navy);padding:10px 16px;border-radius:8px;z-index:99}
+
+.top{background:var(--navy-deep);color:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(212,175,55,.35)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;flex-direction:column;gap:1px;text-decoration:none;color:#fff;flex:0 0 auto}
+.brand .name{font-size:20px;font-weight:800;letter-spacing:.4px;line-height:1.1;padding-bottom:2px;border-bottom:2px solid var(--gold)}
+.brand .name b{color:var(--gold)}
+.brand .tag{font-size:11px;font-weight:600;color:#AEB6CC;letter-spacing:.3px}
+.top nav{margin-inline-start:auto;display:flex;gap:15px;font-size:14px}
+.top nav a{color:#D8DDEC;text-decoration:none;padding:6px 2px}
+.top nav a:hover,.top nav a:focus{color:var(--gold-light)}
+.top .ver{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media (max-width:860px){
+  .top nav{display:none}
+  .top .wrap{min-height:58px;gap:10px}
+  .brand .name{font-size:17px}
+  .top .ver{font-size:11.5px;padding:3px 9px}
+}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 82% -8%, rgba(212,175,55,.16), transparent 60%),radial-gradient(700px 380px at 8% 110%, rgba(212,175,55,.10), transparent 65%),linear-gradient(160deg,var(--navy-mid) 0%, var(--navy) 52%, var(--navy-deep) 100%);color:#fff;padding:92px 0 100px}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.hero-shots{position:absolute;inset:0;z-index:1}
+.hero-shots a{position:absolute;display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 34px 64px -20px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.06) inset,0 0 0 1px rgba(212,175,55,.14);transform:rotate(var(--r,0deg));transition:transform .25s ease,box-shadow .25s ease}
+.hero-shots a:hover,.hero-shots a:focus{transform:rotate(0) scale(1.03);box-shadow:0 40px 70px -18px rgba(0,0,0,.85),0 0 0 1px rgba(212,175,55,.5)}
+.hero-shots a::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(to top,rgba(10,19,41,.9),rgba(10,19,41,0));pointer-events:none}
+.hero-shots img{display:block;width:100%;height:auto}
+.hs1{--r:-6deg;width:310px;top:52px;inset-inline-start:1.5%}
+.hs2{--r:5deg;width:350px;bottom:30px;inset-inline-end:1%}
+.hs3{--r:3deg;width:260px;bottom:-6px;inset-inline-start:7%}
+.hs4{--r:-4deg;width:280px;top:30px;inset-inline-end:5.5%}
+@media(max-width:1240px){.hs1{width:260px;inset-inline-start:0}.hs2{width:290px;inset-inline-end:0}.hs3{width:220px}.hs4{width:230px}}
+@media(max-width:1080px){.hs3,.hs4{display:none}.hs1{width:230px;top:30px}.hs2{width:250px;bottom:20px}}
+@media(max-width:900px){.hero-shots{display:none}.hero{padding:64px 0 70px}}
+.hero h1{font-size:clamp(28px,3.9vw,50px);line-height:1.3;margin:0 auto 20px;font-weight:800;letter-spacing:-.2px;max-width:22ch}
+.hero h1 span{display:block}
+.hero .lede{margin:0 auto;font-size:clamp(16px,1.55vw,18.5px);color:#DCE1EE;max-width:52ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;justify-content:center}
+.trustbar{background:var(--navy-deep);border-top:1px solid rgba(212,175,55,.3);color:#C6CDDF}
+.trustbar .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:center;padding:16px 20px;font-size:14.5px}
+.trustbar span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.trustbar span::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:inline-block;flex:0 0 auto}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.6px;color:var(--gold);margin:0 0 12px}
+.hero h1 .gold{color:var(--gold-light)}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.btn.gold{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#221A00;box-shadow:0 8px 22px rgba(212,175,55,.28)}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.gold:hover,.btn.gold:focus{filter:brightness(1.05)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#EDF0F8}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.chip.gold{background:rgba(233,206,120,.12);border-color:rgba(233,206,120,.45);color:#F6E7BC}
+
+section{padding:60px 0}
+section.alt{background:#fff;border-block:1px solid var(--line)}
+h2{font-size:clamp(22px,3.2vw,31px);line-height:1.4;margin:0 0 12px;font-weight:800;color:var(--navy)}
+.sub{margin:0 0 34px;color:var(--ink-soft);font-size:16px;max-width:52em}
+.note{font-size:13.5px;color:#6B7385;margin:-22px 0 26px}
+
+.pains{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin:0;padding:0;list-style:none}
+.pain{background:#fff;border:1px solid var(--line);border-inline-start:4px solid #B9BEC9;border-radius:14px;padding:20px}
+.pain h3{margin:0 0 6px;font-size:17.5px;font-weight:800;color:var(--navy)}
+.pain p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+.solve{background:linear-gradient(160deg,var(--navy-mid) 0%,var(--navy) 60%,var(--navy-deep) 100%);color:#fff}
+.solve h2{color:#fff}
+.solve .sub{color:#C9D0E2}
+.solve .eyebrow{color:var(--gold-light)}
+.solve-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.solve-item{border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.04)}
+.solve-item h3{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--gold-light)}
+.solve-item p{margin:0;font-size:15.5px;color:#DCE1EE}
+
+.journey{list-style:none;margin:0;padding:0;display:grid;gap:34px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 3px 16px rgba(10,19,41,.06)}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.step-num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--navy);color:var(--gold-light);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.step-head h3{margin:0;font-size:19.5px;font-weight:800;color:var(--navy)}
+.step-line{margin:0 0 16px;color:var(--ink-soft);font-size:16px}
+.step-shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#EDEFF5}
+.step-shot img{width:100%;aspect-ratio:1200/783;object-fit:cover;object-position:top center}
+.step-cap{margin:8px 0 0;font-size:13px;color:#6B7385}
+
+.feature-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:22px}
+.feature-block h3{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--navy)}
+.feature-block p{margin:0 0 14px;font-size:16px;color:var(--ink-soft)}
+.feature-block img{border-radius:12px;border:1px solid var(--line);width:100%;aspect-ratio:1200/783;object-fit:cover;object-position:top center;background:#EDEFF5}
+
+.more{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin:0 0 24px;padding:0;list-style:none}
+.more li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;border-top:4px solid var(--gold)}
+.more h3{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--navy)}
+.more p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+.safety{background:linear-gradient(160deg,var(--navy-mid) 0%,var(--navy) 60%,var(--navy-deep) 100%);color:#fff}
+.safety h2{color:#fff}
+.safety .sub{color:#C9D0E2}
+.safety .eyebrow{color:var(--gold-light)}
+.safety-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.safety-item{border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.04)}
+.safety-item h3{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--gold-light)}
+.safety-item p{margin:0;font-size:15.5px;color:#DCE1EE}
+.safety .shot{margin-top:26px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.safety .shot img{width:100%;aspect-ratio:1200/783;object-fit:cover;object-position:top center}
+
+.fit{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.fit-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.fit-box h3{margin:0 0 12px;font-size:18.5px;font-weight:800;color:var(--navy)}
+.fit-box ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.fit-box li{position:relative;padding-inline-start:24px;font-size:15.5px;color:var(--ink-soft)}
+.fit-box.yes li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:10px;height:10px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.fit-box.no li::before{content:"—";position:absolute;inset-inline-start:2px;top:0;color:#9AA0AE;font-weight:700}
+
+.trial{background:#fff;border-block:1px solid var(--line)}
+.steps-flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps-flow li{position:relative;padding:16px 20px 16px 20px;background:var(--cream);border:1px solid var(--line);border-radius:12px;font-size:15.5px;color:var(--ink-soft);padding-inline-start:56px}
+.steps-flow li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:16px;top:14px;width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--gold-light);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps-flow b{color:var(--navy)}
+
+.faq{display:grid;gap:12px;margin:0;padding:0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:800;color:var(--navy);font-size:16.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.faq summary::after{content:"+";color:var(--gold);font-weight:800;flex:0 0 auto}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 20px 18px;color:var(--ink-soft);font-size:15.5px}
+
+.contact{background:linear-gradient(160deg,var(--navy-mid) 0%,var(--navy) 60%,var(--navy-deep) 100%);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between}
+.contact h2{color:#fff;margin:0 0 8px}
+.contact p{margin:0;color:#D5DBE9;font-size:16.5px}
+.contact .num{font-weight:800;color:var(--gold-light);direction:ltr;display:inline-block;font-size:19px}
+.contact .cta-side{text-align:center}
+
+footer{background:var(--navy-deep);color:#A6AEC4;padding:28px 0 34px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer a{color:#CBD2E4;text-decoration:none}
+footer a:hover,footer a:focus{color:var(--gold)}
+footer .links{display:flex;gap:18px}
+
+@media(min-width:900px){#problem .pains{grid-template-columns:repeat(2,1fr)}}
+
+.cmp-table{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.cmp-row{display:grid;grid-template-columns:170px 1fr 1fr;border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row>div{padding:15px 18px;font-size:15.5px;line-height:1.7}
+.cmp-head>div{background:var(--navy);color:#fff;font-weight:800;font-size:14.5px}
+.cmp-head .h-step{background:var(--navy-deep)}
+.cmp-head .h-ledger{color:#C6CDDF}
+.cmp-head .h-pos{color:var(--gold-light)}
+.cmp-step{background:var(--gold-soft);font-weight:800;color:var(--navy);border-inline-end:1px solid var(--line)}
+.cmp-ledger{color:var(--ink-soft);border-inline-end:1px solid var(--line)}
+.cmp-pos{color:var(--ink);font-weight:600}
+@media(max-width:760px){
+  .cmp-row{grid-template-columns:1fr}
+  .cmp-head{display:none}
+  .cmp-step{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .cmp-ledger{border-inline-end:0}
+  .cmp-ledger::before{content:"في الدفتر — ";font-weight:800;color:#8A90A0}
+  .cmp-pos::before{content:"في Shop-POS — ";font-weight:800;color:var(--navy)}
+}
+
+.feat-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));margin:0;padding:0;list-style:none}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 20px}
+.feat h3{margin:0 0 5px;font-size:16.5px;font-weight:800;color:var(--navy)}
+.feat p{margin:0;font-size:15px;color:var(--ink-soft)}
+.avail .feat{border-inline-start:4px solid var(--gold)}
+.avail .feat h3::before{content:"✓";color:var(--gold);margin-inline-end:8px;font-weight:900}
+.badge-now{display:inline-block;font-size:12.5px;font-weight:800;color:#221A00;background:var(--gold-light);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.soon-block{background:#EFEEE8;border:1px dashed #B7BCC7;border-radius:16px;padding:24px;margin-top:34px}
+.soon-block h3{margin:0 0 6px;font-size:19px;font-weight:800;color:#4A5060}
+.soon-block .soon-sub{margin:0 0 18px;font-size:15px;color:#5F6675}
+.badge-soon{display:inline-block;font-size:12.5px;font-weight:800;color:#5A6070;background:#DFDDD3;border:1px dashed #B7BCC7;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.soon .feat{background:transparent;border:1px dashed #C0C4CE;border-inline-start:1px dashed #C0C4CE}
+.soon .feat h3{color:#5A6070;font-weight:700}
+.soon .feat h3::before{content:"◷";color:#9AA0AE;margin-inline-end:8px}
+.soon .feat p{color:#6B7280}
+
+.sub-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}
+.sub-card{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.sub-card h3{margin:0 0 6px;font-size:16.5px;font-weight:800;color:var(--navy)}
+.sub-card p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+.tag-now{display:inline-block;font-size:11.5px;font-weight:800;color:#221A00;background:var(--gold-light);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.tag-soon{display:inline-block;font-size:11.5px;font-weight:800;color:#5A6070;background:#DFDDD3;border:1px dashed #B7BCC7;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.how-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 3px 16px rgba(10,19,41,.06)}
+.how-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.how-head h3{margin:0;font-size:19px;font-weight:800;color:var(--navy);line-height:1.5}
+.how-body{display:grid;gap:18px;grid-template-columns:1.15fr .85fr;align-items:start}
+@media(max-width:820px){.how-body{grid-template-columns:1fr}}
+.how-body img{width:100%;aspect-ratio:1200/783;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line);background:#EDEFF5;cursor:zoom-in}
+.how-text p{margin:0 0 10px;font-size:15.5px}
+.how-pos{color:var(--ink)}
+.how-pos b{color:var(--navy)}
+.how-ledger{color:#6B7280;background:#F1F0EA;border:1px dashed #C7CBD3;border-radius:10px;padding:10px 14px}
+.how-ledger b{color:#4A5060}
+
+.gallery{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.gallery li{margin:0}
+.gallery a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.gallery img{width:100%;aspect-ratio:1200/783;object-fit:cover;object-position:top center;background:#EDEFF5;cursor:zoom-in}
+.gallery span{display:block;padding:9px 12px;font-size:13.5px;color:var(--ink-soft)}
+
+.lb{position:fixed;inset:0;z-index:200;background:rgba(6,11,24,.94);display:flex;align-items:center;justify-content:center;padding:24px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1200px,92vw);max-height:92vh;display:flex;flex-direction:column;gap:10px}
+.lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:8px;background:#0d1526}
+.lb figcaption{color:#D8DDEC;font-size:14px;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;width:46px;height:46px;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover,.lb button:focus{background:rgba(212,175,55,.28);border-color:var(--gold)}
+.lb-close{top:16px;inset-inline-end:16px}
+.lb-prev{inset-inline-start:14px;top:50%;transform:translateY(-50%)}
+.lb-next{inset-inline-end:14px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);color:#AEB6CC;font-size:13px}
+
+.solve-band{background:radial-gradient(600px 260px at 90% -20%, rgba(212,175,55,.16), transparent 60%),linear-gradient(160deg,var(--navy-mid),var(--navy) 58%,var(--navy-deep));color:#fff;border-radius:20px;padding:28px 26px;margin:26px 0 34px}
+.solve-band h3{margin:0 0 6px;font-size:20px;font-weight:800;color:#fff}
+.solve-band .band-sub{margin:0 0 20px;color:#C9D0E2;font-size:15.5px}
+.sec-band{background:radial-gradient(600px 260px at 10% -20%, rgba(212,175,55,.14), transparent 60%),linear-gradient(160deg,var(--navy-mid),var(--navy) 58%,var(--navy-deep));color:#fff;border-radius:20px;padding:28px 26px;margin:0 0 34px}
+.sec-band h3{margin:0 0 6px;font-size:20px;font-weight:800;color:#fff}
+.sec-band .band-sub{margin:0 0 20px;color:#C9D0E2;font-size:15.5px}
+.contact-band{background:linear-gradient(160deg,var(--navy-mid),var(--navy) 60%,var(--navy-deep));color:#fff;border-radius:20px;padding:30px 28px;margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between}
+.contact-band h2{color:#fff;margin:0 0 8px}
+.contact-band p{margin:0;color:#D5DBE9;font-size:16.5px}
+.contact-band .num{font-weight:800;color:var(--gold-light);direction:ltr;display:inline-block;font-size:19px}
+.contact-band .cta-side{text-align:center}
+section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
+
+.minute{background:#fff;border-bottom:1px solid var(--line);padding:26px 0}
+.minute ul{list-style:none;margin:0;padding:0;display:grid;gap:16px 26px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.minute ul{grid-template-columns:1fr}}
+.minute li{font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+.minute b{display:block;color:var(--navy);font-size:14px;font-weight:800;margin-bottom:3px}
+.video-sec{background:#fff}
+#video[hidden]{display:none}
+.video-box{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0A1329;box-shadow:0 18px 40px -20px rgba(10,19,41,.5)}
+.video-box video{display:block;width:100%;aspect-ratio:16/9;background:#0A1329}
+.video-box .vb-note{position:absolute;inset-inline-start:16px;bottom:14px;background:rgba(10,19,41,.72);color:#E6EAF4;font-size:13px;padding:6px 12px;border-radius:999px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Shop-POS">
+      <span class="name">Shop<b>-POS</b></span>
+      <span class="tag">كاشير ومخزون</span>
+    </a>
+    <nav aria-label="أقسام الصفحة">
+      <a href="#need">لماذا Shop-POS</a>
+      <a href="#screens">الشاشات</a>
+      <a href="#cycle">دورة البيع</a>
+      <a href="#features-now">المميزات</a>
+      <a href="#devices">الأجهزة</a>
+      <a href="#security">الأمان</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="#subscribe">الاشتراك</a>
+    </nav>
+    <span class="ver" data-ver data-ver-prefix="الإصدار "></span>
+  </div>
+</header>
+
+<main id="main"><section class="hero" id="top">
+  <div class="hero-shots">
+    <a class="shot hs1" href="assets/shots/304/04-sales.webp" data-cap="شاشة الفواتير" aria-label="شاشة الفواتير"><img src="assets/shots/304/04-sales.webp" alt="شاشة الفواتير" width="1200" height="783"></a>
+    <a class="shot hs2" href="assets/shots/304/05-reports.webp" data-cap="شاشة التقارير والأرباح" aria-label="شاشة التقارير والأرباح"><img src="assets/shots/304/05-reports.webp" alt="شاشة التقارير والأرباح" width="1200" height="783"></a>
+    <a class="shot hs3" href="assets/shots/304/03-products.webp" data-cap="شاشة الأصناف والمخزون" aria-label="شاشة الأصناف والمخزون"><img src="assets/shots/304/03-products.webp" alt="شاشة الأصناف والمخزون" width="1200" height="783"></a>
+    <a class="shot hs4" href="assets/shots/304/01-dashboard.webp" data-cap="لوحة التحكم" aria-label="لوحة التحكم"><img src="assets/shots/304/01-dashboard.webp" alt="لوحة التحكم" width="1200" height="783"></a>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Shop-POS · كاشير ومخزون عربي</p>
+    <h1><span>كاشير ومخزون متجرك كله،</span><span class="gold">على جهاز واحد بدون إنترنت</span></h1>
+    <p class="lede">بيع وفاتورة ومخزون وديون وورديات وتقارير في برنامج واحد على كمبيوتر المتجر، وبياناتك تبقى عندك.<br>ويعمل كتجربة 20 فاتورة أو 14 يومًا، ثم يُفعَّل بكود الجهاز دون إنترنت.</p>
+    <div class="cta">
+      <a class="btn gold" href="https://wa.me/201094982600?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Shop-POS" target="_blank" rel="noopener">اطلب نسخة تجربة على واتساب</a>
+      <a class="btn ghost" href="#video">شاهد البرنامج</a>
+    </div>
+  </div>
+</section>
+
+<div class="trustbar">
+  <div class="wrap">
+    <span>بياناتك على جهازك</span>
+    <span>يعمل بدون إنترنت</span>
+    <span>عربي بالكامل</span>
+    <span>الإصدار <b data-ver style="font-weight:700;color:#E9CE78"></b></span>
+    <span>الدعم على واتساب</span>
+  </div>
+</div>
+
+
+
+<section class="minute">
+  <div class="wrap">
+    <ul>
+      <li><b>بيعمل إيه؟</b>بيع وفاتورة ومخزون وديون وورديات وتقارير في برنامج واحد على جهاز المتجر.</li>
+      <li><b>يناسب محلك؟</b>متجر فيه كاشير ومخزون، وفرع واحد أو أكثر على الجهاز نفسه.</li>
+      <li><b>محتاج إنترنت؟</b>لا. البيع والفاتورة والمخزون تعمل والإنترنت مقطوع.</li>
+      <li><b>بياناتك آمنة؟</b>على جهازك، بنسخة مشفَّرة كل ٣ ساعات واختبار استعادة أسبوعي.</li>
+      <li><b>إزاي تحصل عليه؟</b>تجربة 20 فاتورة أو 14 يومًا، ثم تفعيل بكود جهازك على واتساب.</li>
+      <li><b>التواصل</b>واتساب مباشر على 01094982600 مع المطوِّر.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="need">
+  <div class="wrap">
+    <p class="eyebrow">لماذا تحتاج Shop-POS؟</p>
+    <h2>من الدفتر إلى البرنامج: نفس الخطوات، ونتيجة مختلفة</h2>
+    <p class="sub">خمس خطوات تمر بها في كل يوم بيع. في الدفتر تترك احتمال خطأ ونسيان، وفي البرنامج تُسجَّل في لحظتها.</p>
+    <ul class="pains">
+
+      <li class="pain"><h3>فاتورة تضيع</h3><p>انقطاع الكهرباء أو إغلاق البرنامج في منتصف البيع يترك فاتورة ناقصة أو بضاعة تحركت بلا حساب.</p></li>
+      <li class="pain"><h3>حساب غير مضبوط</h3><p>درج النقود في نهاية اليوم لا يساوي المتوقع، ولا تعرف من أين جاء الفرق ولا من قام بالحركة.</p></li>
+      <li class="pain"><h3>انقطاع الإنترنت يوقف البيع</h3><p>برنامج على سيرفر شركة يحتاج إنترنت، وأول ما ينقطع تتوقف أمام العميل.</p></li>
+      <li class="pain"><h3>بياناتك عند جهة أخرى</h3><p>مبيعاتك ومخزونك وأسعارك على سيرفر شركة، والوصول إليها مرتبط بالاشتراك.</p></li>
+    
+    </ul>
+
+    <div class="solve-band">
+      <h3>البرنامج على جهاز المتجر، والبيانات تبقى عندك</h3>
+      <p class="band-sub">يُثبَّت على كمبيوتر المتجر، وأي جهاز آخر على شبكة المتجر نفسها يدخل عليه من المتصفح.</p>
+      <div class="solve-grid">
+
+      <div class="solve-item"><h3>بياناتك عندك</h3><p>المبيعات والمخزون والحسابات في ملف واحد على جهازك، يمكنك نسخه وأخذه معك.</p></div>
+      <div class="solve-item"><h3>يعمل بدون إنترنت</h3><p>البيع والفاتورة والمخزون تعمل والإنترنت مقطوع. الإنترنت ليس شرطًا للبيع.</p></div>
+      <div class="solve-item"><h3>الفاتورة كاملة أو لا تُسجَّل</h3><p>إذا انقطعت الكهرباء في منتصف الحفظ، فلا فاتورة ناقصة ولا بضاعة خُصمت بلا فاتورة.</p></div>
+      <div class="solve-item"><h3>من تابلت أو هاتف</h3><p>تفتحه من جهاز آخر على شبكة المتجر نفسها، وتضعه على شاشة التابلت كتطبيق.</p></div>
+    
+      </div>
+    </div>
+
+    <h3 style="margin:0 0 6px;font-size:20px;color:var(--navy)">الفرق في نفس الخطوات</h3>
+    <p class="sub" style="margin-bottom:18px">ما يحدث في كل خطوة داخل الدفتر، وما يحدث داخل البرنامج.</p>
+    <div class="cmp-table">
+      <div class="cmp-row cmp-head">
+        <div class="h-step">الخطوة</div>
+        <div class="h-ledger">في الدفتر</div>
+        <div class="h-pos">في Shop-POS</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-step">إضافة صنف</div>
+        <div class="cmp-ledger">تكتبه في صفحة، والسعر والكمية في ذاكرتك أو في ورقة تانية. وإذا غلطت في سعر، تبحث عن كل صفحة كُتب فيها الصنف.</div>
+        <div class="cmp-pos">الصنف بسعر البيع والشراء والكمية وحد إعادة الطلب في شاشة واحدة، وتعديل السعر يسري على كل بيع بعده.</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-step">فتح فاتورة</div>
+        <div class="cmp-ledger">ورقة، ورقم متسلسل بخط اليد. وإذا ضاعت الورقة، ضاع أثر البيع كله.</div>
+        <div class="cmp-pos">الفاتورة تُسجَّل مرة واحدة كاملة أو لا تُسجَّل، ويبقى لها رقم وسجل مهما حدث للجهاز.</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-step">تسجيل الدفع</div>
+        <div class="cmp-ledger">تكتب المدفوع والباقي وتحسب الباقي ذهنك، والآجل يتراكم على العميل في ورقة منفصلة.</div>
+        <div class="cmp-pos">كل دفعة تُسجَّل على حسابها والباقي يُكتب على الفاتورة، ورصيد العميل والمورد يتحدث مع كل حركة.</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-step">خصم الكمية من المخزون</div>
+        <div class="cmp-ledger">تُؤجَّل إلى آخر اليوم أو آخر الشهر، وتُحسب بالقلم، والخطأ يظهر في الجرد بعد ما يتراكم.</div>
+        <div class="cmp-pos">تُخصم من مخزون الفرع مع البيع نفسه، وتُرجَع مع المرتجع، وحركة المخزون مسجَّلة مع كل عملية.</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-step">مراجعة المبيعات</div>
+        <div class="cmp-ledger">تجمع الأوراق وتجمع المبالغ، والفرق بين الدرج والورق يحتاج وقتًا لمعرفة سببه.</div>
+        <div class="cmp-pos">تقرير اليوم يجمّع المبيعات والأرباح والمصروفات، والمتوقع في الدرج يُحسب من حركة الدرج وحدها.</div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">مفيش أرقام وقت مدّعية على الصفحة؛ الفرق المكتوب هو ما يحدث فعلًا في كل خطوة.</p>
+
+    <div class="fit" style="margin-top:30px">
+
+      <div class="fit-box yes">
+        <h3>مناسب لـ</h3>
+        <ul>
+          <li>سوبر ماركت وبقالة</li>
+          <li>صيدلية</li>
+          <li>متجر مستحضرات تجميل</li>
+          <li>قطع غيار وإلكترونيات وهواتف</li>
+          <li>ملابس وأحذية</li>
+          <li>أي متجر فيه كاشير ومخزون، وفرع واحد أو أكثر على الجهاز نفسه</li>
+        </ul>
+      </div>
+      <div class="fit-box no">
+        <h3>غير مناسب إذا</h3>
+        <ul>
+          <li>تريد البيع والكمبيوتر مغلق — الجهاز الذي عليه البرنامج يجب أن يكون يعمل.</li>
+          <li>عندك فروع لكل فرع جهاز، وتريدها أن تتزامن مع بعضها تلقائيًا — الفروع هنا على الجهاز والقاعدة نفسها.</li>
+          <li>تريد متابعة المتجر من الخارج وهو مغلق — الوصول من تابلت أو هاتف على شبكة المتجر فقط.</li>
+          <li>تحتاج كشف حساب مطبوع برصيد جارٍ متسلسل — الموجود رصيد ومديونية وسجل فواتير ومدفوعات.</li>
+        </ul>
+      </div>
+    
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="screens">
+  <div class="wrap">
+    <p class="eyebrow">صور البرنامج الحقيقية</p>
+    <h2>شاشات البرنامج، من داخل نسخة تعمل على بيانات محل</h2>
+    <p class="sub">اضغط أي صورة لعرضها بالحجم الكامل، وتنقّل بين الشاشات بالأسهم أو بالسحب من الصورة التالية.</p>
+    <!-- خريطة شاشات 3.0.4 للجاليري (١١ خانة): 01 لوحة التحكم · 02 الكاشير · 03 الفاتورة المطبوعة · 04 الأصناف والمخزون · 05 العملاء · 06 الموردين · 07 التقارير · 08 الفروع · 09 التحويل بين الفروع · 10 المستخدمون والصلاحيات · 11 نفس اللوحة على الموبايل.
+         ملاحظة: العملاء والموردين شاشتان منفصلتان (VIEWS.customers / VIEWS.suppliers)، والموبايل هو نفس اللوحة responsive مش شاشة مستقلة. -->
+    <ul class="gallery">
+        <li><a class="shot" href="assets/shots/304/01-dashboard.webp" data-cap="لوحة التحكم"><img src="assets/shots/304/01-dashboard.webp" alt="لوحة التحكم" width="1440" height="936"><span>لوحة التحكم</span></a></li>
+        <li><a class="shot" href="assets/shots/304/04-sales.webp" data-cap="الفواتير"><img src="assets/shots/304/04-sales.webp" alt="الفواتير" width="1440" height="936"><span>الفواتير</span></a></li>
+        <li><a class="shot" href="assets/shots/304/03-products.webp" data-cap="الأصناف والمخزون"><img src="assets/shots/304/03-products.webp" alt="الأصناف والمخزون" width="1440" height="936"><span>الأصناف والمخزون</span></a></li>
+        <li><a class="shot" href="assets/shots/304/09-customers.webp" data-cap="العملاء"><img src="assets/shots/304/09-customers.webp" alt="العملاء" width="1440" height="936"><span>العملاء</span></a></li>
+        <li><a class="shot" href="assets/shots/304/10-purchases.webp" data-cap="فواتير الشراء"><img src="assets/shots/304/10-purchases.webp" alt="فواتير الشراء" width="1440" height="936"><span>فواتير الشراء</span></a></li>
+        <li><a class="shot" href="assets/shots/304/05-reports.webp" data-cap="التقارير"><img src="assets/shots/304/05-reports.webp" alt="التقارير" width="1440" height="936"><span>التقارير</span></a></li>
+        <li><a class="shot" href="assets/shots/304/06-shifts.webp" data-cap="الورديات"><img src="assets/shots/304/06-shifts.webp" alt="الورديات" width="1440" height="936"><span>الورديات</span></a></li>
+        <li><a class="shot" href="assets/shots/304/07-settings.webp" data-cap="الإعدادات والنسخ الاحتياطي"><img src="assets/shots/304/07-settings.webp" alt="الإعدادات والنسخ الاحتياطي" width="1440" height="936"><span>الإعدادات والنسخ الاحتياطي</span></a></li>
+        <li><a class="shot" href="assets/shots/304/08-users.webp" data-cap="المستخدمون والصلاحيات"><img src="assets/shots/304/08-users.webp" alt="المستخدمون والصلاحيات" width="1440" height="936"><span>المستخدمون والصلاحيات</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="video-sec" id="video" hidden>
+  <div class="wrap">
+    <p class="eyebrow">شاهد البرنامج في دقيقة</p>
+    <h2>تسجيل حقيقي للبرنامج وهو يعمل: البيع، والفاتورة، والمخزون، والتقرير</h2>
+    <p class="sub">دقيقة واحدة، من غير موشن جرافيك ولا محاكاة.</p>
+    <div class="video-box">
+      <!-- الفيديو الحقيقي: assets/video/shop-pos-demo.mp4 — القسم مخفي تلقائيًا لو الملف مش موجود.
+       السيناريو المعتمد من أحمد (60 ثانية، 7 مشاهد، بدون سرعة وبدون قطع يخفي خطوة):
+       0–8   فتح البرنامج والتعريف بالواجهة
+       8–18  إضافة صنف وبياناته
+       18–30 فتح فاتورة وإضافة الصنف
+       30–40 تسجيل الدفع
+       40–48 ظهور تحديث المخزون
+       48–56 استخراج تقرير المبيعات
+       56–60 شعار Shop-POS ووسيلة التواصل
+       قواعد: تسجيل حقيقي لعملية بيع فعلية، بيانات تجريبية، ممنوع تسريع أو قطع يخفي خطوة. -->
+      <video controls preload="metadata" poster="assets/shots/304/poster.webp">
+        <source src="assets/video/shop-pos-demo.mp4" type="video/mp4">
+        <track kind="captions" src="assets/video/shop-pos-demo.ar.vtt" srclang="ar" label="العربية" default>
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <span class="vb-note">دقيقة واحدة — تسجيل من داخل البرنامج</span>
+    </div>
+  </div>
+</section>
+
+<section id="cycle">
+  <div class="wrap">
+    <p class="eyebrow">شرح دورة البيع</p>
+    <h2>من لحظة البيع إلى الفاتورة وتحديث المخزون</h2>
+    <p class="sub">أربع خطوات، كل واحدة بشاشتها الحقيقية، وجنبها ما يحدث في الدفتر في نفس الخطوة.</p>
+    <ol class="how">
+      <li class="how-step">
+        <div class="how-head"><span class="step-num">١</span><h3>إضافة الصنف والأسعار</h3></div>
+        <div class="how-body">
+          <a class="shot" href="assets/shots/304/03-products.webp" data-cap="شاشة الأصناف والمخزون"><img src="assets/shots/304/03-products.webp" alt="شاشة المنتجات والمخزون" width="1200" height="783"></a>
+          <div class="how-text">
+            <p class="how-pos"><b>في Shop-POS:</b> الصنف بسعر البيع والشراء والكمية وحد إعادة الطلب في شاشة واحدة، وتعديل السعر يسري على كل بيع بعده.</p>
+            <p class="how-ledger"><b>في الدفتر:</b> تكتبه في صفحة، والسعر والكمية في ذاكرتك أو في ورقة تانية، وإذا غلطت في سعر تبحث عن كل صفحة كُتب فيها الصنف.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="how-step">
+        <div class="how-head"><span class="step-num">٢</span><h3>فتح فاتورة، والبيع بالباركود، والكمية تُخصم من المخزون</h3></div>
+        <div class="how-body">
+          <a class="shot" href="assets/shots/304/02-pos.webp" data-cap="شاشة الكاشير"><img src="assets/shots/304/02-pos.webp" alt="شاشة الكاشير: باركود وسلة ودفع" width="1200" height="783"></a>
+          <div class="how-text">
+            <p class="how-pos"><b>في Shop-POS:</b> تمسح الباركود أو تبحث بالاسم، فيدخل الصنف إلى الفاتورة وتُخصم الكمية من مخزون الفرع في اللحظة نفسها، والفاتورة تُسجَّل مرة واحدة كاملة أو لا تُسجَّل.</p>
+            <p class="how-ledger"><b>في الدفتر:</b> ورقة ورقم متسلسل بخط اليد، والكمية تُؤجَّل إلى آخر اليوم أو آخر الشهر وتُحسب بالقلم، وإذا ضاعت الورقة ضاع أثر البيع كله.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="how-step">
+        <div class="how-head"><span class="step-num">٣</span><h3>تسجيل الدفع وخروج الفاتورة مطبوعة</h3></div>
+        <div class="how-body">
+          <a class="shot" href="assets/shots/304/04-sales.webp" data-cap="شاشة الفواتير"><img src="assets/shots/304/04-sales.webp" alt="الفاتورة مطبوعة على طابعة الإيصالات" width="1200" height="783"></a>
+          <div class="how-text">
+            <p class="how-pos"><b>في Shop-POS:</b> نقدًا أو آجلًا أو مختلطًا، وكل دفعة تُسجَّل على حسابها والباقي يُكتب على الفاتورة، ثم تخرج الفاتورة مطبوعة على طابعة إيصالات حرارية وطرق الدفع ظاهرة عليها.</p>
+            <p class="how-ledger"><b>في الدفتر:</b> تكتب المدفوع والباقي وتحسب الباقي ذهنك، والآجل يتراكم في ورقة منفصلة، والفاتورة بخط اليد أو لا فاتورة للعميل أصلًا.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="how-step">
+        <div class="how-head"><span class="step-num">٤</span><h3>إقفال الوردية والتقرير</h3></div>
+        <div class="how-body">
+          <a class="shot" href="assets/shots/304/05-reports.webp" data-cap="شاشة التقارير والأرباح"><img src="assets/shots/304/05-reports.webp" alt="شاشة التقارير والأرباح" width="1200" height="783"></a>
+          <div class="how-text">
+            <p class="how-pos"><b>في Shop-POS:</b> تُقفل الوردية فيُحسب المتوقع في الدرج من حركة الدرج وحدها ويظهر الفرق، وتقرير اليوم يجمّع المبيعات والأرباح والمصروفات.</p>
+            <p class="how-ledger"><b>في الدفتر:</b> تعدّ الدرج في آخر اليوم وتقارن بالورق، وتجمع الأوراق والمبالغ، والفرق يحتاج وقتًا لمعرفة سببه وكثيرًا ما يبقى بلا تفسير.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<section class="alt" id="features-now">
+  <div class="wrap">
+    <p class="eyebrow">المميزات الحالية</p>
+    <h2>ما هو متاح الآن في الإصدار <span data-ver></span></h2>
+    <p class="sub">كل مميزة هنا منفَّذة في النسخة الحالية، وعليها علامة «متاحة الآن».</p>
+    <span class="badge-now">متاحة الآن</span>
+    <ul class="feat-grid">
+
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>الحساب بالقرش، لا بالجنيه المقرَّب</h3><p>لو بعت صنفًا بـ12.75 جنيهًا، تُسجَّل الفاتورة 12.75 كما هي وليست 13. والرصيد والدرج والتقارير كلها بالقرش، فلا فروق تضيع في التقريب.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>فاتورة واحدة في معاملة واحدة</h3><p>إذا انقطع الكهرباء أو أُغلق البرنامج، لا توجد فاتورة نصف مكتوبة.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>دفع نقدي وآجل ومختلط</h3><p>كل دفعة تُسجَّل على حسابها، والباقي يُكتب على الفاتورة.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>مرتجعات على طريقة الدفع الأصلية</h3><p>يعود المبلغ كما دخل، والمرتجع لا يتجاوز المدفوع.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>صلاحيات</h3><p>الكاشير لا يعدّل ولا يلغي، وكل تعديل يُسجَّل: من عمله، وما كان قبل، وما صار بعد.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>ورديات وتقفيل</h3><p>المتوقع في الدرج يُحسب من حركة الدرج وحدها، لا من كل طرق الدفع.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>نسخ احتياطي مشفَّر</h3><p>اختبار استعادة تلقائي كل أسبوع، ونقل إلى جهاز جديد بكلمة سر.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>تحديثات موقَّعة</h3><p>أي تحديث لا يحمل توقيع المطوِّر يُرفض.</p></li>
+      <li class="feat"><span class="tag-now">متاحة الآن</span><h3>يعمل دون إنترنت</h3><p>البيع والفاتورة والمخزون تعمل والإنترنت مقطوع، والبرنامج عربي بالكامل من الشاشة إلى الفاتورة المطبوعة.</p></li>
+      
+    </ul>
+  </div>
+</section>
+
+<section id="features-soon">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#8A8F9E">مميزات الإصدار 3.0 القادمة</p>
+    <h2 style="color:#3E4350">قادم في 3.0 — غير متاح الآن</h2>
+    <p class="sub" style="color:#5F6675">هذه الأعمال تحت التنفيذ وليست في النسخة الحالية <span data-ver></span>، ولا يُوعَد بموعد لها. مكتوبة في قسم منفصل حتى لا تختلط بما هو متاح.</p>
+    <span class="badge-soon">قادمة في 3.0</span>
+    <ul class="feat-grid">
+
+        <li class="feat"><span class="tag-soon">قادمة في 3.0</span><h3>شاشة العميل</h3><p>تُعرض للعميل أثناء البيع.</p></li>
+        <li class="feat"><span class="tag-soon">قادمة في 3.0</span><h3>الفاتورة الرقمية بالـQR</h3><p>إرسال الفاتورة للعميل برمز QR.</p></li>
+        <li class="feat"><span class="tag-soon">قادمة في 3.0</span><h3>وضع التدريب</h3><p>تجربة البيع دون أثر على المخزون والتقارير.</p></li>
+        <li class="feat"><span class="tag-soon">قادمة في 3.0</span><h3>مركز صحة النظام</h3><p>فحص حالة البرنامج والقاعدة والنسخ.</p></li>
+        <li class="feat"><span class="tag-soon">قادمة في 3.0</span><h3>مركز الأجهزة</h3><p>إدارة الأجهزة المتصلة بالمحل.</p></li>
+        <li class="feat"><span class="tag-soon">قادمة في 3.0</span><h3>الثيمات</h3><p>تغيير شكل الواجهة.</p></li>
+        <li class="feat"><span class="tag-soon">قادمة في 3.0</span><h3>مركز توافق الأجهزة</h3><p>فحص توافق الطابعات وأجهزة القراءة.</p></li>
+      
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="devices">
+  <div class="wrap">
+    <p class="eyebrow">الأجهزة والتوافق</p>
+    <h2>ما يحتاجه الجهاز، وكيف تفتحه من التابلت والهاتف</h2>
+    <p class="sub">كل ما هو مكتوب هنا مأخوذ من ملفات البرنامج نفسه، وليس تقديرًا.</p>
+    <div class="sub-grid" style="margin-top:0">
+      <div class="sub-card"><h3>نظام التشغيل</h3><p>ويندوز ٦٤-بت.</p></div>
+      <div class="sub-card"><h3>بايثون مدمج</h3><p>بايثون داخل الحزمة نفسها، فلا حاجة لتثبيت أي شيء على الجهاز.</p></div>
+      <div class="sub-card"><h3>المساحة</h3><p>البرنامج نفسه أقل من ٣ ميجابايت، والحزمة الكاملة مع بايثون المدمج حوالي ١٠ ميجابايت. وتُضاف قاعدة البيانات والنسخ الاحتياطية بحسب حجم البيع.</p></div>
+      <div class="sub-card"><h3>المتصفح</h3><p>أي متصفح حديث على الكمبيوتر (كروم أو إيدج)، والمتصفح نفسه على التابلت أو الهاتف.</p></div>
+      <div class="sub-card"><h3>طابعة الفاتورة</h3><p>طابعة إيصالات حرارية 80 مم لطباعة الفاتورة، والطباعة تعمل من داخل البرنامج.</p></div>
+      <div class="sub-card"><h3>الشبكة</h3><p>الأجهزة الإضافية على نفس شبكة المتجر (واي فاي). ويُفضَّل تثبيت عنوان IP للكمبيوتر حتى لا يتغير.</p></div>
+      <div class="sub-card"><h3>ما لا يحتاجه</h3><p>لا يحتاج إنترنت للبيع، ولا سيرفر خارجي، ولا حساب على أي خدمة.</p></div>
+    </div>
+    <div style="max-width:420px;margin:32px auto 0">
+<!-- IMG-SLOT: نفس اللوحة على الموبايل (بانتظار شاشة 3.0.4) -->
+      <p class="step-cap" style="text-align:center;margin-top:20px">نفس اللوحة تعمل على الموبايل: عمودان على ١٠٢٤ وعمود واحد على ٣٩٠. والوصول من خارج المتجر عبر الإنترنت غير متاح؛ هذا وصول محلي على الشبكة نفسها.</p>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <p class="eyebrow">الأمان وحماية البيانات</p>
+    <h2>النسخة التي لم تُجرَّب استعادتها ليست ضمانًا</h2>
+    <p class="sub">يأخذ البرنامج نسخة بنفسه، ويختبر أنها تُستعاد فعلًا، ولا يعتمد على أن الملف تم إنشاؤه فقط.</p>
+    <div class="sec-band">
+      <div class="safety-grid">
+
+      <div class="safety-item"><h3>نسخة تلقائية كل ٣ ساعات</h3><p>نسخة مشفَّرة تُنشأ تلقائيًا، وهناك نسخة يدوية بزر قبل أي خطوة كبيرة.</p></div>
+      <div class="safety-item"><h3>اختبار استعادة أسبوعي</h3><p>يعيد البرنامج النسخة على قاعدة منفصلة ويقارن الأرقام، وإذا وجد فرقًا أبلغ عنه.</p></div>
+      <div class="safety-item"><h3>الاستعادة بضغطة</h3><p>الاستعادة من داخل البرنامج تطلب تأكيدًا وكلمة سر النسخة، ثم تعود القاعدة كما كانت.</p></div>
+      <div class="safety-item"><h3>التحديث من المطوِّر</h3><p>يُحمَّل التحديث من مصدره الرسمي، ويُتحقَّق من توقيعه وحجمه قبل التركيب، وأي تحديث غير موقَّع يُرفض.</p></div>
+    
+      </div>
+      <p class="sub" style="margin:22px 0 0;color:#E6C98F">
+<p class="sub" style="margin:26px 0 0;color:#E6C98F">
+      <strong>شرط واحد مهم:</strong> مفتاح التشفير يُخزَّن على الجهاز نفسه. احتفظ بنسخة منه على فلاشة أو في مكان آخر، وإلا فالنسخة المشفَّرة لن تُفتح إذا تلف الجهاز.
+    </p>
+      </p>
+    </div>
+
+    <div class="sub-card" style="margin:0 0 34px">
+      <h3>الاتصال داخل شبكة المتجر</h3>
+      <p>البرنامج يعمل على شبكة المتجر. الوضع الافتراضي HTTPS بشهادة يولّدها البرنامج بنفسه على جهازك، بدون إنترنت وبدون شهادة من جهة خارجية. والمتصفح يعرض تحذير «الاتصال غير آمن» حتى تُثبَّت الشهادة على الجهاز، والتحذير طبيعي ولا يعني عطلًا. ويمكن تحويل وضع الاتصال إلى HTTP من الإعدادات. ولا يُنشر شيء على الإنترنت، ولا يوجد وصول من خارج شبكة المتجر.</p>
+    </div>
+    <h3 style="margin:0 0 6px;font-size:20px;color:var(--navy)">كل واحد يرى ما يخصه</h3>
+    <p class="sub" style="margin-bottom:18px">أربعة أدوار: مدير عام، ومدير فرع، وكاشير، وموظف مخزن. والصلاحية تُتحقَّق في السيرفر نفسه، لا في الشاشة فقط.</p>
+    <!-- IMG-SLOT: assets/shots/304/08-users.webp -->
+    <a class="step-shot" href="assets/shots/304/08-users.webp" target="_blank" rel="noopener">
+      <img src="assets/shots/304/08-users.webp" alt="شاشة المستخدمين والصلاحيات" width="1200" height="783">
+    </a>
+    <ul class="pains" style="margin-top:22px">
+<ul class="pains" style="margin-top:22px">
+      <li class="pain"><h3>الكاشير</h3><p>لا يستطيع تعديل فاتورة أو حذفها، ولا تعديل صنف، ولا فتح سجل النشاط.</p></li>
+      <li class="pain"><h3>المدير</h3><p>إذا صحّح فاتورة بعد الطباعة، يُسجَّل التصحيح باسمه كحركة حساسة في سجل النشاط.</p></li>
+      <li class="pain"><h3>السجل</h3><p>كل عملية كتابة تُسجَّل باسم صاحبها ووقتها وداخل المعاملة نفسها.</p></li>
+    </ul>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">الأسئلة الشائعة</p>
+    <h2>الأسئلة الستة التي تُطرح قبل الشراء</h2>
+    <p class="sub">إجابات مختصرة، وكل واحدة منها متحقَّقة من البرنامج نفسه.</p>
+    <div class="faq">
+
+      <details><summary>هل يستطيع الكاشير التلاعب بالفواتير؟</summary><div class="a">الكاشير لا يستطيع تعديل فاتورة أو حذفها، وكل حركة مسجَّلة باسم صاحبها. وإذا صحّح المدير العام فاتورة بعد الطباعة، يُسجَّل التصحيح باسمه كحركة حساسة.</div></details>
+      <details><summary>إذا انقطعت الكهرباء، هل تضيع البيانات؟</summary><div class="a">لا. كل فاتورة تُسجَّل مرة واحدة كاملة أو لا تُسجَّل. جرّبنا قطعًا مفاجئًا في منتصف البيع: صفر فواتير ناقصة، والقاعدة سليمة بعد إعادة التشغيل.</div></details>
+      <details><summary>هل أستطيع المتابعة من التابلت أو الهاتف؟</summary><div class="a">نعم من تابلت أو هاتف على شبكة المتجر نفسها، ويمكنك وضعه على شاشة التابلت كتطبيق. أما من خارج المتجر عبر الإنترنت: لا.</div></details>
+      <details><summary>هل يوجد حساب لكل عميل ومورد؟</summary><div class="a">نعم: رصيد ومديونية وسجل فواتير ومدفوعات لكل عميل ومورد، والتحصيل ينقص الرصيد. أما كشف حساب مطبوع برصيد جارٍ متسلسل فغير موجود.</div></details>
+      <details><summary>هل يمكن تشغيل فروع، وكل فرع بمخزونه؟</summary><div class="a">نعم: كل فرع بمخزونه ووردياته، وتحويل البضاعة بينها مسجَّل. بشرط أن تكون الفروع على الجهاز والقاعدة نفسها؛ لا مزامنة بين أجهزة مختلفة.</div></details>
+      <details><summary>إذا تعطّل الجهاز، هل تعود بياناته؟</summary><div class="a">نعم: نسخة مشفَّرة تلقائية كل ٣ ساعات، واستعادة بضغطة من داخل البرنامج. بشرط أن تحتفظ بمفتاح التشفير في مكان آخر غير الجهاز.</div></details>
+    
+    </div>
+  </div>
+</section>
+
+<section class="trial" id="subscribe">
+  <div class="wrap">
+    <p class="eyebrow">الاشتراك والتواصل</p>
+    <h2>جرّبه على أصنافك، ثم فعّله بكود جهازك</h2>
+    <p class="sub">يعمل البرنامج كتجربة <strong>20 فاتورة أو 14 يومًا</strong>، أيهما أقرب. بعدها يتوقف البيع حتى التفعيل، لكن البيانات والتقارير والنسخ الاحتياطية تبقى تعمل.</p>
+    <ol class="steps-flow">
+
+      <li><b>استلم البرنامج</b> من المطوِّر على واتساب، وفكّ ضغطه في مجلد ثابت على الكمبيوتر.</li>
+      <li><b>شغّله</b> من ملف التشغيل، وسيفتح على المتصفح. وأول دخول يطلب تغيير كلمة المرور الافتراضية.</li>
+      <li><b>انسخ كود الجهاز</b> من شاشة «حول البرنامج» (زر نسخ بجانبه).</li>
+      <li><b>أرسله على واتساب</b> ‎01094982600 مع اسم المتجر.</li>
+      <li><b>الصق كود التفعيل</b> في «تفعيل / تغيير الترخيص»، ويصبح البرنامج مفعَّلًا بدون إنترنت.</li>
+    
+    </ol>
+    <div class="sub-grid">
+
+      <div class="sub-card"><h3>الترخيص</h3><p>الترخيص مرتبط بكود الجهاز واسم المتجر، ويُفعَّل بدون إنترنت. وإذا نُقل مجلد البرنامج إلى جهاز آخر، يفتح للقراءة فقط حتى يُفعَّل بكود الجهاز الجديد.</p></div>
+      <div class="sub-card"><h3>بعد الشراء</h3><p>يتوقف حد التجربة (20 فاتورة أو 14 يومًا) ويستمر البيع، وتبقى البيانات والتقارير والنسخ الاحتياطية كما هي بلا تغيير.</p></div>
+      <div class="sub-card"><h3>الدعم</h3><p>الدعم مباشر من المطوِّر على واتساب 01094982600: التثبيت، وتغيير كلمة المرور، وكود التفعيل، وأي مشكلة في التشغيل.</p></div>
+      <div class="sub-card"><h3>التحديثات</h3><p>تصل التحديثات من المطوِّر، والبرنامج يتحقق من توقيعها وحجمها قبل التركيب، وأي تحديث غير موقَّع يُرفض.</p></div>
+    
+    </div>
+    <p class="note" style="margin-top:20px">الترخيص مرتبط بكود الجهاز واسم المتجر. وإذا نقلت المجلد إلى جهاز آخر، يفتح البرنامج للقراءة فقط حتى تفعّله بكود الجهاز الجديد.</p>
+
+    <div class="contact-band">
+      <div>
+        <h2>تريد أن تراه على أصنافك؟</h2>
+        <p>تواصل معنا على واتساب وأخبرنا بنوع متجرك، ونرسل لك نسخة التجربة ونوضّح خطوات التفعيل.</p>
+      </div>
+      <div class="cta-side">
+        <a class="btn gold" href="https://wa.me/201094982600?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Shop-POS" target="_blank" rel="noopener">تواصل على واتساب</a>
+        <p style="margin-top:12px"><span class="num">01094982600</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Shop-POS — جميع الحقوق محفوظة · آخر تحديث للصفحة: ١ يناير ٢٠٢٧ · الإصدار الحالي <span data-ver></span></span>
+    <div class="links">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">شروط الاستخدام</a>
+      <a href="https://wa.me/201094982600" target="_blank" rel="noopener">واتساب</a>
+    </div>
+  </div>
+</footer>
+<div class="lb" id="lb" hidden>
+  <button class="lb-close" type="button" aria-label="إغلاق">×</button>
+  <button class="lb-prev" type="button" aria-label="السابق">‹</button>
+  <button class="lb-next" type="button" aria-label="التالي">›</button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+  <span class="lb-count"></span>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('a.shot, a.step-shot'));
+  if(!links.length) return;
+  var lb=document.getElementById('lb');
+  var img=lb.querySelector('img'), cap=lb.querySelector('figcaption'), cnt=lb.querySelector('.lb-count');
+  var i=0;
+  function capOf(a){ return a.getAttribute('data-cap') || (a.querySelector('img') ? a.querySelector('img').alt : ''); }
+  function show(n){ i=(n+links.length)%links.length; var a=links[i];
+    img.src=a.getAttribute('href'); img.alt=capOf(a); cap.textContent=capOf(a); cnt.textContent=(i+1)+' / '+links.length; }
+  function open(n){ show(n); lb.hidden=false; document.documentElement.style.overflow='hidden'; lb.querySelector('.lb-close').focus(); }
+  function close(){ lb.hidden=true; document.documentElement.style.overflow=''; }
+  links.forEach(function(a,n){ a.addEventListener('click',function(e){ e.preventDefault(); open(n); }); });
+  lb.querySelector('.lb-close').addEventListener('click',close);
+  lb.querySelector('.lb-next').addEventListener('click',function(){ show(i+1); });
+  lb.querySelector('.lb-prev').addEventListener('click',function(){ show(i-1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft') show(i+1);
+    else if(e.key==='ArrowRight') show(i-1);
+  });
+})();
+</script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-ver]'));
+  function fill(v){ els.forEach(function(e){ e.textContent=(e.getAttribute('data-ver-prefix')||'')+v; }); }
+  fill('3.0.5');
+  fetch('updates/update.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+    .then(function(j){ if(j && j.version) fill(j.version); }).catch(function(){});
+  var sec=document.getElementById('video');
+  if(sec){ var src=sec.querySelector('source'); if(src){
+    fetch(src.getAttribute('src'),{method:'HEAD'}).then(function(r){ if(r.ok) sec.hidden=false; }).catch(function(){});
+  } }
+})();
+</script>
+</body>
+</html>
