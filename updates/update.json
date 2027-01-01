@@ -1,10 +1,10 @@
 {
- "version": "3.0.7",
- "url": "Shop-POS-3.0.7-update-20270101.zip",
- "zip_url": "Shop-POS-3.0.7-update-20270101.zip",
- "size": 1541376,
- "sha256": "4198633c23d7280902ee595bcd18b20d782584072150aa2b22c4d8fdaea2a620",
+ "version": "3.0.9",
+ "url": "Shop-POS-3.0.9-update.zip",
+ "zip_url": "Shop-POS-3.0.9-update.zip",
+ "size": 1755960,
+ "sha256": "6574adac1e76700a1135e282d7056a4de466d63c4cbdd61e451fb8bfc8a48b5c",
  "published": "2027-01-01",
- "notes": "3.0.7: درج النقدية (ESC/POS) + إصلاح زر الحضور العائم فوق المحتوى + بصمة النسخة الاحتياطية (مقارنة قبل/بعد)",
- "sig": "XswKRgVXqaUpgqZW9u3Cym/wnF+Byjj6uOYwSS+k/YA17gtGQmUuOpNF16GXbUFTrAsqxNcqAWPRxJVuAD8bDw=="
+ "notes": "3.0.9: النسخة الاحتياطية بقت تشيل كل ملفات المتجر (بما فيها المجلدات الفرعية) مع بصمة SHA-256 لكل ملف، والاستعادة بترفض أي ملف ناقص أو تالف وبتسمّيه بالاسم، وترتيب الملفات جوه النسخة مش مؤثر. إثبات الفحص الكامل جوه مجلد verify.",
+ "sig": "WjQJFH5Ex6Oc9fRPEt5etQEW8JoImpNZB+WoTnPOaU2OP4K/JHrQHzfNabKOO6QQcsncA2pWz8TMkfLkgfjTDQ=="
 }
