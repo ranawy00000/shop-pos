@@ -466,7 +466,7 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
   </div>
 </section>
 
-<section class="video-sec" id="video" hidden>
+<section class="video-sec" id="video">
   <div class="wrap">
     <p class="eyebrow">شاهد البرنامج في دقيقة</p>
     <h2>تسجيل حقيقي للبرنامج وهو يعمل: البيع، والفاتورة، والمخزون، والتقرير</h2>
@@ -805,10 +805,6 @@ section#features-soon{background:#F1F0EA;border-block:1px solid var(--line)}
   fill('3.0.10');
   fetch('updates/update.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
     .then(function(j){ if(j && j.version) fill(j.version); }).catch(function(){});
-  var sec=document.getElementById('video');
-  if(sec){ var src=sec.querySelector('source'); if(src){
-    fetch(src.getAttribute('src'),{method:'HEAD'}).then(function(r){ if(r.ok) sec.hidden=false; }).catch(function(){});
-  } }
 })();
 </script>
 </body>
