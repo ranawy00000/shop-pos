@@ -2,9 +2,9 @@
  "version": "3.0.12",
  "url": "Shop-POS-3.0.12-update-20270102.zip",
  "zip_url": "Shop-POS-3.0.12-update-20270102.zip",
- "size": 1924285,
- "sha256": "ebc0ca5af2b2ae1b373efb5047f615260466fa9f3b2d5f8785de351c8ddc7051",
+ "size": 1926181,
+ "sha256": "39a4883e070f2d6bf3d18fb9c3d3c3e8464ebddb78bf2d1b5e44b12f80414a24",
  "published": "2027-01-02",
  "notes": "اختبار فقط — 3.0.12: صلاحية «إقفال وردية موظف آخر» داخل الفرع بعدّ نقدي وسبب إلزامي · الإقفال الاستثنائي بنفس حساب الإقفال العادي والوردية تفضل باسم صاحبها · زرار الإغلاق بيتحدد من السيرفر حسب can_close · إشعار بوردية مفتوحة من يوم فات · ٥٥ فحص في verify/. (مانيفست اختبار منفصل، مش المنشور)",
- "sig": "MiIjyrVcxGAmHzaMaRfoh5gL9W6F7dSJ5ATmf1T51IyIIKmEGe1ly4XA86lnnOnXejdDMPEcw/lCbfkVO3CAAQ=="
+ "sig": "OFDjDShT8DFj0WaMxCY0hx5yKpCDSMJYblkevgXawt+REGh59V4rRqFCXcCM4ZrrEuoLZa684UiZCunR0Ie8DA=="
 }
