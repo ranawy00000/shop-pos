@@ -2,9 +2,9 @@
  "version": "3.0.11",
  "url": "Shop-POS-3.0.11-update-20270102.zip",
  "zip_url": "Shop-POS-3.0.11-update-20270102.zip",
- "size": 1893946,
- "sha256": "09b992749f35f14b8abf501e3af2c97fa490eec34804e7aa641a3cd59762b8a7",
+ "size": 1895188,
+ "sha256": "c79e3d64affabf69d9383b04ac845f6feaa7178b7150be8c787fc06cad4d16e1",
  "published": "2027-01-02",
  "notes": "اختبار فقط — 3.0.11: الوردية ملك صاحبها — ممنوع أي حركة على وردية زميل · سقف خصم لكل موظف · سبب مرتجع إلزامي · أمر الدرج بره معاملة الفاتورة · ٣٢ فحص في verify/. (مانيفست اختبار منفصل، مش المنشور)",
- "sig": "bPloMedjcaGTuou5266hIwwDLME8IbHLnhDjFevAf0Les3R216cwDalK5GIhmiSPeHdr1Hf64d5EVqQteX23CQ=="
+ "sig": "zqOZAH9go4C/f75l7xOijvtPEjtmU8qi+Fo2OC9FZMrGdDLI4JMBhOLwQnPUahL8Ci619jsPlBoPtiMpm7ngCA=="
 }
