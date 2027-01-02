@@ -1,10 +1,10 @@
 {
- "version": "3.0.10",
- "url": "Shop-POS-3.0.10-update.zip",
- "zip_url": "Shop-POS-3.0.10-update.zip",
- "size": 1874900,
- "sha256": "3a74c2fc32e1a8f2b9b893dcf128cf5b8b5914d44d56b395141b051da720fe6d",
- "published": "2027-01-01",
- "notes": "3.0.10: الترخيص اللي تاريخه عدّى بقى بيفضل شغال — بيع ومرتجع وفواتير وتقارير وبيانات، وتاريخ الانتهاء بيحكم التحديثات والدعم بس. التجربة وربط الجهاز والتحقق من التوقيع زي ما هما. حارس اسم المحل لسه مش متفعل.",
- "sig": "EI7OuSebELG3RQjQ5zuO8izxiTzc+aCgQFi+pCTZtFCrIXkn8YD5SYF7VbTiJnQAP59chSny3sC0KYZdcfPnCA=="
+ "version": "3.0.12",
+ "url": "Shop-POS-3.0.12-update-20270102.zip",
+ "zip_url": "Shop-POS-3.0.12-update-20270102.zip",
+ "size": 1926181,
+ "sha256": "39a4883e070f2d6bf3d18fb9c3d3c3e8464ebddb78bf2d1b5e44b12f80414a24",
+ "published": "2027-01-02",
+ "notes": "3.0.12: صلاحية «إقفال وردية موظف آخر» داخل الفرع بعدّ نقدي وسبب إلزامي · الإقفال الاستثنائي بنفس حساب الإقفال العادي والوردية تفضل باسم صاحبها · زرار الإغلاق بيتحدد من السيرفر حسب can_close · إشعار بوردية مفتوحة من يوم فات · ٥٥ فحص في verify/.",
+ "sig": "OFDjDShT8DFj0WaMxCY0hx5yKpCDSMJYblkevgXawt+REGh59V4rRqFCXcCM4ZrrEuoLZa684UiZCunR0Ie8DA=="
 }
