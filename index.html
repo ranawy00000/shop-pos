@@ -130,6 +130,16 @@ section.alt{background:#fff;border-block:1px solid var(--line)}
 .vid video{display:block;width:100%;height:auto;max-height:70vh;border-radius:10px;background:#101A26}
 .vid figcaption{font-size:13px;color:var(--ink-2);padding:8px 6px 2px}
 @media(min-width:900px){.vid{max-width:820px;margin-inline:auto}}
+/* hero price + trust */
+.hero-price{margin:14px 0 0;font-size:15px;color:#D9E8E3;line-height:1.7}
+.hero-price b{color:#fff;font-size:18px;letter-spacing:.2px}
+.hero .note a{color:#EAF2EF;text-decoration:underline;text-underline-offset:3px}
+.trust{display:grid;gap:14px}
+@media(min-width:820px){.trust{grid-template-columns:1fr 1fr}}
+.trust .t{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.trust h3{margin:0 0 6px}
+.trust p{margin:0;color:var(--ink-2);font-size:15.3px;line-height:1.75}
+.trust .t b{color:var(--ink)}
 /* fit lists */
 .fit{display:grid;gap:14px}
 @media(min-width:820px){.fit{grid-template-columns:1fr 1fr}}
@@ -227,10 +237,11 @@ footer .fnote{margin-top:10px;font-size:12px;color:#8AA69E}
       <h1>اقفل محلك وإنت عارف كل جنيه راح فين.</h1>
       <p class="lede">تعرف كام المفروض يكون في الدرج، وكام الموجود فعلًا، والفرق على وردية مين — مع الورديات والعهدة والمبيعات وصلاحيات كل موظف في برنامج واحد على جهاز المحل.</p>
       <div class="cta">
-        <a class="btn primary" href="#demo">شاهد البرنامج أثناء التشغيل</a>
-        <a class="btn ghost" href="https://github.com/ranawy00000/shop-pos/releases/download/v3.0.12/Shop-POS-3.0.12.zip">حمّل نسخة ويندوز</a>
+        <a class="btn primary" href="https://wa.me/201094982600?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9+Shop-POS+%D9%A1%D9%A4+%D9%8A%D9%88%D9%85" target="_blank" rel="noopener">اطلب تجربة ١٤ يومًا</a>
+        <a class="btn ghost" href="#demo">شاهد البرنامج في دقيقة</a>
       </div>
-      <p class="note">تجربة 14 يومًا · ويندوز ٦٤-بت · التفعيل بكود الجهاز على واتساب</p>
+      <p class="hero-price"><b>3,500 جنيه</b> مرة واحدة — ترخيص دائم، والبرنامج بيفضل شغال بعد السنة</p>
+      <p class="note">تجربة 14 يومًا · ويندوز ٦٤-بت · التفعيل بكود الجهاز على واتساب · <a href="https://github.com/ranawy00000/shop-pos/releases/download/v3.0.12/Shop-POS-3.0.12.zip">أو نزّل النسخة مباشرة</a></p>
     </div>
     <div class="hero-shot">
       <div class="frame">
@@ -358,6 +369,22 @@ footer .fnote{margin-top:10px;font-size:12px;color:#8AA69E}
   </div>
 </section>
 
+<section id="trust">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">قبل ما تشتري</p>
+      <h2>اعرف دي قبل ما تدفع</h2>
+      <p class="sub">مش وعود — كل نقطة هنا وراها حاجة موجودة: فحص في الحزمة، أو رقم بتكلمه.</p>
+    </div>
+    <div class="trust">
+      <div class="t"><h3>تجربة حقيقية على بيانات محلك</h3><p>التجربة هي البرنامج كامل، مش نسخة منقوصة: تحط أصنافك وأسعارك، تبيع وتطبع وتقفل وردية، وتشوف تقاريرك — ١٤ يومًا من أول تشغيل، من غير بطاقة ولا التزام.</p></div>
+      <div class="t"><h3>ترخيص مربوط بالجهاز</h3><p>ترخيص جهاز واحد، بيتفعل بكود الجهاز على واتساب. مفيش اشتراك شهري إجباري، والبرنامج بيفضل شغال بعد السنة الأولى.</p></div>
+      <div class="t"><h3>استعادة النسخة الاحتياطية</h3><p>النسخة الاحتياطية مش ملف وخلاص — الفحص بيرجعها على جهاز مستقل ويقارن كل جدول وكل ملف بالأصل: ٣٦ جدول و١١ ملف، متطابقة، في تشغيلين مستقلين على 3.0.12.</p></div>
+      <div class="t"><h3>دعم مباشر من المطوّر</h3><p>الدعم والتفعيل على واتساب <b>01094982600</b> — نفس الرقم للاستفسار والتفعيل وأي مشكلة. مفيش تذاكر ولا وسيط.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="price">
   <div class="wrap">
     <div class="head">
@@ -426,7 +453,7 @@ footer .fnote{margin-top:10px;font-size:12px;color:#8AA69E}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Shop-POS · الإصدار الموثق على الصفحة: 3.0.12 · آخر تحديث للصفحة: ٢ يناير ٢٠٢٧</span>
+    <span>© 2027 Shop-POS · الإصدار الموثق على الصفحة: 3.0.12 · آخر تحديث للصفحة: ٢ يناير ٢٠٢٧</span>
     <div class="links">
       <a href="privacy.html">سياسة الخصوصية</a>
       <a href="terms.html">شروط الاستخدام</a>
